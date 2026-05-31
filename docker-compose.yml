@@ -1,0 +1,38 @@
+version: '3.8'
+
+volumes:
+  mlflow_db_data:
+
+services:
+  dagster:
+    build: .
+    container_name: credit_risk_dagster
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    # Tạo thư mục dagster_home trước khi chạy Dagster Webserver
+    command: bash -c "mkdir -p /app/dagster_home && dagster dev -h 0.0.0.0 -p 3000 -f src/dagster_pipeline.py"
+    environment:
+      - DAGSTER_HOME=/app/dagster_home
+    
+  mlflow:
+    build: .
+    container_name: credit_risk_mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+      - mlflow_db_data:/mlflow_db
+    # Lưu SQLite vào Named Volume để tránh lỗi "disk I/O error" trên Windows Bind Mounts
+    command: bash -c "rm -f /app/mlflow.db && mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow_db/mlflow.db --default-artifact-root /app/mlruns --allowed-hosts mlflow:5000,localhost:5000,127.0.0.1:5000,localhost,127.0.0.1"
+    
+  streamlit:
+    build: .
+    container_name: credit_risk_streamlit
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    # Chạy Streamlit
+    command: streamlit run src/app.py --server.port 8501 --server.address 0.0.0.0

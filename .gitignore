@@ -1,0 +1,44 @@
+# Data & Databases
+data/
+dataset/*.csv
+dataset/*.xlsx
+*.duckdb
+*.duckdb.wal
+
+# MLflow Tracking & Artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow_db/
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+
+# Dagster Storage
+dagster_home/
+*.db
+
+# dbt Artifacts
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Python Virtual Environments & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/

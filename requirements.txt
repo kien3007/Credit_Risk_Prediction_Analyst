@@ -1,0 +1,12 @@
+pandas
+openpyxl
+duckdb
+dbt-duckdb
+dagster
+dagster-webserver
+mlflow
+scikit-learn
+imbalanced-learn
+streamlit
+plotly
+seaborn
