@@ -17,7 +17,7 @@ Dưới đây là sơ đồ luồng đi của dữ liệu (Data Flow) và cách 
 Quy trình hoạt động của dự án được tự động hóa hoàn toàn với 4 phân hệ (layer) chính:
 
 ### 1. Trích xuất (Data Ingestion Layer)
-- **Nguồn dữ liệu:** File Excel `Credit_Risk_Dataset.xlsx` lưu trữ nội bộ (Local).
+- **Nguồn dữ liệu:** File Excel `Credit_Risk_Dataset.xlsx` lưu trữ nội bộ.
 - **Xử lý:** Sử dụng thư viện `Pandas` để nạp dữ liệu vào bộ nhớ, tiến hành xử lý các giá trị rỗng (Missing values) bằng phương pháp điền trung vị (Median Imputation) cho các cột quan trọng.
 - **Lưu trữ:** Dữ liệu sau khi làm sạch cơ bản được nạp trực tiếp vào **DuckDB** - một hệ quản trị CSDL siêu tốc dành cho phân tích (OLAP), tại schema `raw` (bảng `raw.credit_risk_data`).
 
@@ -76,6 +76,12 @@ Credit_Risk_Machine_Learning/
 ## Hướng dẫn cài đặt và chạy dự án (How to run)
 
 Dự án được đóng gói hoàn toàn bằng **Docker**, do đó bạn không cần cài đặt rườm rà các thư viện Python lên máy tính cá nhân.
+
+### Bước 0: Chuẩn bị Dữ liệu (Dataset)
+Vì lý do bảo mật và kích thước file, dữ liệu gốc không được đẩy lên GitHub. Bạn vui lòng tải file dữ liệu từ link dưới đây:
+🔗 **[Tải Credit Risk Dataset tại đây (Google Drive)](https://drive.google.com/drive/folders/1dnWdV7uZtrIF7U1HFW3OIcfCStcwpW33?fbclid=IwY2xjawSJHcBleHRuA2FlbQIxMABicmlkETF4ajFIWkw5S2F6OUZOV1Foc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHjzXr-bzUZlhtDmp3j9Jbdqk8_8_rRHBlK_X1GQqjAYSZoffBck5r_396b-u_aem_LkSJELu6tbqG3LuPr4hybg)**
+
+Sau khi tải về, hãy đặt file Excel vào thư mục `dataset/` và đảm bảo tên file là `Credit_Risk_Dataset.xlsx`.
 
 ### Bước 1: Khởi động hệ thống
 Mở Terminal / Command Prompt tại thư mục dự án và chạy lệnh:
